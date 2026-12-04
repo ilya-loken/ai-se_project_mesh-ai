@@ -18,6 +18,7 @@ const uploadDoc = async (req: Request, res: Response): Promise<void> => {
         });
         return;
     }
+
   const buffer = readFileSync(req.file.path);
   const parser = new PDFParse({ data: buffer });
   const { text } = await parser.getText();
@@ -42,7 +43,7 @@ const uploadDoc = async (req: Request, res: Response): Promise<void> => {
         embedding 
     });
   })
-);
+)
     
     res.status(201).json({
         success: true,
@@ -63,6 +64,7 @@ const getDocsForCurrentUser = async (req: Request, res: Response): Promise<void>
             data: null,
             error: { message: 'No documents found'}
         });
+        return;
     }
 
     res.status(200).json({
@@ -74,8 +76,8 @@ const getDocsForCurrentUser = async (req: Request, res: Response): Promise<void>
 
 const getDocById = async (req: Request, res: Response): Promise<void> => {
 
+    const userId = req.user!.userId;
     const docId = req.params.id;
-
     const document = await Document.findById(docId);
 
     if (!document) {
@@ -83,7 +85,17 @@ const getDocById = async (req: Request, res: Response): Promise<void> => {
             success: false,
             data: null,
             error: { message: 'Document not found' }
-        })
+        });
+        return;
+    }
+
+    if (document.userId.toString() !== userId ) {
+        res.status(403).json({
+            success: false,
+            data: null,
+            error: { message: 'User is not permitted to use document' }
+        });
+        return;
     }
 
     res.status(200).json({
@@ -95,14 +107,26 @@ const getDocById = async (req: Request, res: Response): Promise<void> => {
 
 const deleteDoc = async (req: Request, res: Response): Promise<void> => {
 
+    const userId = req.user!.userId;
     const docId = req.params.id
+    const document = await Document.findById(docId);
 
-    if (!docId) {    
-        res.status(400).json({
+    if (!document) {    
+        res.status(404).json({
             success: false,
             data: null,
             error: {message: 'Document already deleted/not found'}
         });
+        return;
+    }
+
+    if (document.userId.toString() !== userId) {
+        res.status(403).json({
+            success: false,
+            data: null,
+            error: { message: 'User not permitted to delete document'}
+        })
+        return;
     }
 
     await Document.findByIdAndDelete(docId);

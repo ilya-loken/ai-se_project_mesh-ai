@@ -25,7 +25,7 @@ app.get("/health", (req, res): void => {
     // console.log(new Date().getTime());
     res.status(200).json(
         {
-            "success": "true",
+            "success": true,
             "data": {"status": "ok"},
             "error": null
         }

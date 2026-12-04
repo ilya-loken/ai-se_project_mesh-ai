@@ -80,6 +80,7 @@ const deleteChat = async (req:Request, res: Response): Promise<void> => {
         });
         return;
     }
+
     await Chat.findByIdAndDelete(chat?._id);
     console.log("Chat deleted");
     res.status(204).end();

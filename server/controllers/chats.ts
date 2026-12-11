@@ -42,8 +42,8 @@ const createNewChat = async (req:Request, res: Response): Promise<void> => {
 
 const getChatById = async (req:Request, res: Response): Promise<void> => {
     const userId = req.user!.userId;
-    
     const chat = await Chat.findOne({ _id: req.params.id, userId: userId });
+    
     if (!chat) {
         res.status(404).json({
             success: false,

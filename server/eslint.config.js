@@ -8,7 +8,7 @@ export default [
   ...tseslint.configs.recommended,
   prettierConfig,
   {
-    files: ['src/**/*.ts'],
+    files: ['**/*.ts'],
     languageOptions: {
       globals: {
         node: true,

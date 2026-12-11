@@ -7,9 +7,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node dist/src/index.js",
     "dev": "nodemon --exec tsx src/index.ts",
-    "lint": "eslint src/"
+    "lint": "eslint src/ controllers/ middleware/ models/ routes/ types/ utils/"
   },
   "repository": {
     "type": "git",
